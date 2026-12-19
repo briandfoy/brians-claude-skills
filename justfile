@@ -33,4 +33,4 @@ try plugin:
 release version: validate
 	@test -z "$(git status --porcelain)" || { echo "Commit your changes first; the release is made from HEAD" >&2; exit 1; }
 	git tag release-{{version}}
-	git push origin release-{{version}}
+	git push all release-{{version}}
