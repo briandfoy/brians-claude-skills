@@ -7,6 +7,11 @@
   },
   "plugins": [
     {
+      "name": "git",
+      "source": "./plugins/git",
+      "description": "Skills for working with Git and Git hosting services"
+    },
+    {
       "name": "linux",
       "source": "./plugins/linux",
       "description": "Skills for working on Linux"

@@ -1,0 +1,10 @@
+{
+  "name": "git",
+  "description": "Skills for working with Git and Git hosting services",
+  "author": {
+    "name": "brian d foy",
+    "url": "https://github.com/briandfoy"
+  },
+  "repository": "https://github.com/briandfoy/brians-claude-skills",
+  "license": "Artistic-2.0"
+}

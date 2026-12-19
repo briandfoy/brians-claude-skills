@@ -9,6 +9,7 @@ you want:
 
 | Plugin    | What it's for         |
 |-----------|-----------------------|
+| `git`     | Working with Git      |
 | `linux`   | Working on Linux      |
 | `macos`   | Working on macOS      |
 | `perl`    | Working with Perl     |
