@@ -1,0 +1,59 @@
+# brian's GitHub Actions release config for brians-claude-skills
+# version 20261218.001
+# Adapted from https://github.com/briandfoy/github_workflows
+# https://github.com/features/actions
+# This file is licensed under the Artistic License 2.0
+#
+# This action archives the repo, attests the archive, and adds both the
+# archive and its attestation to a release on GitHub.
+---
+name: release
+
+permissions:
+    contents: write
+    id-token: write
+    attestations: write
+    artifact-metadata: write
+
+on:
+    push:
+# tag a release commit with "release-....". This workflow then runs
+# whenever it sees that tag, and doesn't run for other commits.
+        tags:
+            - 'release-*'
+# With workflow_dispatch, you can trigger this manually to re-run a job
+# that failed. Choose the release tag, not a branch, when you run it.
+    workflow_dispatch:
+
+jobs:
+    release:
+# A manual run can start from a branch, but a release needs a tag.
+        if: startsWith(github.ref, 'refs/tags/release-')
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - name: Create archive
+              run: |
+                name="brians-claude-skills-${GITHUB_REF_NAME#release-}"
+                git archive --format=tar.gz --prefix="$name/" --output="$name.tar.gz" HEAD
+                echo "RELEASE_NAME=$name" >> "$GITHUB_ENV"
+                echo "ASSET_NAME=$name.tar.gz" >> "$GITHUB_ENV"
+# https://cli.github.com/manual/gh_attestation_verify
+# ARCHIVE is the .tar.gz in the release
+#  gh attestation verify ARCHIVE --repo briandfoy/brians-claude-skills
+            - name: Generate artifact attestation
+              id: attestation
+              uses: actions/attest@v4
+              with:
+                  subject-path: ${{ env.ASSET_NAME }}
+            - name: Create release
+              uses: softprops/action-gh-release@v3
+              with:
+                  name: ${{ env.RELEASE_NAME }}
+                  generate_release_notes: true
+                  draft: false
+                  prerelease: false
+                  files: |
+                    ${{ env.ASSET_NAME }}
+                    ${{ steps.attestation.outputs.bundle-path }}
+                  token: ${{ github.token }}

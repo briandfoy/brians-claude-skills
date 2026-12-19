@@ -1,0 +1,30 @@
+{
+  "name": "brians-claude-skills",
+  "description": "Claude skills brian d foy finds useful, mostly for Perl work on macOS",
+  "owner": {
+    "name": "brian d foy",
+    "url": "https://github.com/briandfoy"
+  },
+  "plugins": [
+    {
+      "name": "linux",
+      "source": "./plugins/linux",
+      "description": "Skills for working on Linux"
+    },
+    {
+      "name": "macos",
+      "source": "./plugins/macos",
+      "description": "Skills for working on macOS"
+    },
+    {
+      "name": "perl",
+      "source": "./plugins/perl",
+      "description": "Skills for working with Perl"
+    },
+    {
+      "name": "windows",
+      "source": "./plugins/windows",
+      "description": "Skills for working on Windows"
+    }
+  ]
+}
