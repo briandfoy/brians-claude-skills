@@ -14,6 +14,7 @@ you want:
 | `linux`   | Working on Linux      |
 | `macos`   | Working on macOS      |
 | `perl`    | Working with Perl     |
+| `testing` | Testing software      |
 | `windows` | Working on Windows    |
 
 ## Installation
