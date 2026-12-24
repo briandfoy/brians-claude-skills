@@ -7,6 +7,11 @@
   },
   "plugins": [
     {
+      "name": "bbedit",
+      "source": "./plugins/bbedit",
+      "description": "Skills for working with BBEdit"
+    },
+    {
       "name": "git",
       "source": "./plugins/git",
       "description": "Skills for working with Git and Git hosting services"

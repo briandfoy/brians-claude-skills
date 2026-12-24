@@ -9,6 +9,7 @@ you want:
 
 | Plugin    | What it's for         |
 |-----------|-----------------------|
+| `bbedit`  | Working with BBEdit   |
 | `git`     | Working with Git      |
 | `linux`   | Working on Linux      |
 | `macos`   | Working on macOS      |
